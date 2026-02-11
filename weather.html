@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <p id="message"> Some Message </p>
+    <script>
+        console.log("hello worlds") // print("hello worlds")
+        /*
+
+         amh8hcy0ufr\n9]ch
+         fhuewhuiew
+
+         duiewhuiew
+
+         Previously in python: """ large comment here """
+         */
+        let currentTemperature = 102; // 41.5 , "cold"
+        const freezingPoint = 32;
+
+        const weatherStats = { windSpeed: 40, isRaining: false, feelsLike: 35.7 };
+        console.log("isFreezing");
+        console.log(currentTemperature <= freezingPoint);
+        console.log("currentTemperature is: " + currentTemperature);
+        console.log(typeof(currentTemperature)); // print(type(currentTemperature))
+        let state = "Delaware"
+        let zipcode = 19807
+        let city = "Wilmington"
+        //this line is really bad. We should just put it in an JSON.
+        console.log("city is: " + city + " state is" + state + " zipcode is: " + zipcode + " currentTemperature is " + currentTemperature);
+        weatherStats["state"] = state;
+        weatherStats.windSpeed = 20;
+        console.log(weatherStats);
+
+        let humidity;
+        console.log(humidity)
+        humidity = 30;
+        console.log(humidity);
+        humidity = null;
+        console.log(humidity);
+
+
+        let forecastDays = ["Mon", "Tues", "Wed", "Thurs", "Fri"]
+        console.log(forecastDays.length)
+        console.log(forecastDays)
+
+        function ftoc(farenhheit){
+            return (5/9) * (farenhheit - 32);
+        }
+
+        console.log(ftoc(currentTemperature))
+
+        let ctf = c => (9/5) * c + 32
+        console.log(ctf(5.55))
+
+
+        if(currentTemperature <= freezingPoint){
+            console.log("It's freezing")
+        }else if(currentTemperature > 50 && currentTemperature <= 100){
+            console.log("It's warm")
+        }else if(currentTemperature > 100){
+            console.log("It's hot");
+        }else{
+            console.log("it's cold")
+        }
+
+        if(currentTemperature > 100 || currentTemperature % 2 == 0){
+            console.log("this is some weird weather");
+        }
+
+        function howstheweather(temperature, threshold){
+            console.log(temperature);
+            if(temperature <= threshold){
+                console.log("It's freezing")
+            }else if(temperature > 50 && temperature <= 100){
+                console.log("It's warm")
+            }else if(temperature > 100){
+                console.log("It's hot");
+            }else{
+                console.log("it's cold")
+            }
+
+            if(temperature > 100 || temperature % 2 == 0){
+                console.log("this is some weird weather");
+            }
+        }
+
+        let forecastTemperatures = [10,20,31,40, 50, 60, 70, 80, 90, 100, 101,102];
+        console.log("how's the weather?");
+        for(let i = 0; i < forecastTemperatures.length; i++){
+            howstheweather(forecastTemperatures[i]);
+        }
+
+        forecastTemperatures.forEach(temperature => {howstheweather(temperature, freezingPoint)});
+
+        class WeatherStation {
+            constructor(name, city, temperature){
+                this.name = name;
+                this.city = city;
+                this.temperature = temperature;
+            }
+            isFreezing(){
+                return this.temperature < 32;
+            }
+        }
+
+        let cswStation = new WeatherStation("csw", "Wilmington", 42);
+        console.log(cswStation.isFreezing())
+        console.log(cswStation)
+
+    </script>
+</body>
+</html>
